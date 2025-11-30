@@ -30,14 +30,12 @@ async def on_startup(dp: Dispatcher):
     asyncio.create_task(update_ram_storage(db))
 
 async def update_ram_storage(db: DataBase):
-    print('aloo')
     while True:
         users = await db.execute('SELECT user_id FROM user_data', fetchall=True)
 
         len_users = len(users)
 
         batch_size = len_users // 10 + 1
-        print(batch_size)
 
         for i in range(0, len_users, batch_size):
             batch_users = users[i:i + batch_size]
@@ -88,5 +86,6 @@ def start_bot(_bot: Bot, _dp: Dispatcher, _db: DataBase, *args, **kwargs):
     
     register_admin_handlers(_bot, _dp, _db)
     register_user_handlers(_bot, _dp, _db)
+
 
     executor.start_polling(_dp, on_startup=on_startup)
