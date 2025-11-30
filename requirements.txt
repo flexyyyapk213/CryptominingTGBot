@@ -1,0 +1,5 @@
+aiogram==2.25.1
+aiosqlite==0.21.0
+alive_progress==3.2.0
+icecream==2.1.4
+python-dotenv==1.2.1
