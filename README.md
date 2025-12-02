@@ -4,7 +4,7 @@
 
 Запускать нужно файл `run.py` перед этим запустив `install_libs.py` чтобы установить зависимые библиотеки.
 
-```python
+```bash
 python install_libs.py
 python run.py
 ```
