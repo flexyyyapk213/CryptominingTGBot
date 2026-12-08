@@ -207,7 +207,6 @@ async def calculate_crypto_at_time(gpus: dict, capacity: int, db: Connection):
         placeholders = ','.join('?' * len(gpu_data))
         query = f'SELECT name, characters FROM components WHERE name IN ({placeholders})'
         rows = await db.execute(query, *list(gpu_data.keys()), fetchall=True)
-        print(rows)
         
         crypto_rates = {row[0]: json.loads(row[1])['issues_cryptocurrencies'] for row in rows}
         

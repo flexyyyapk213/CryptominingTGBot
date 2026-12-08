@@ -87,5 +87,4 @@ def start_bot(_bot: Bot, _dp: Dispatcher, _db: DataBase, *args, **kwargs):
     register_admin_handlers(_bot, _dp, _db)
     register_user_handlers(_bot, _dp, _db)
 
-
     executor.start_polling(_dp, on_startup=on_startup)

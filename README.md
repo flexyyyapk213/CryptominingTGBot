@@ -1,22 +1,68 @@
 # CryptoMiningTGBot
 
+<table>
+  <thead>
+    <tr>
+      <th colspan="3" align="center">Пример работы</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">
+        <img src="./screenshots/choice_components_class.png" alt="Выбор комплектующих определённого класса" /><br />
+        Выбор комплектующих определённого класса
+      </td>
+      <td align="center">
+        <img src="./screenshots/exch.png" alt="Обмен криптовалюты" /><br />
+        Обмен криптовалюты
+      </td>
+      <td align="center">
+        <img src="./screenshots/farm.png" alt="Ферма криптовалюты" /><br />
+        Ферма криптовалюты
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="./screenshots/profile.png" alt="Профиль" /><br />
+        Профиль
+      </td>
+      <td align="center">
+        <img src="./screenshots/store.png" alt="Выбор комплектующих" /><br />
+        Выбор комплектующих
+      </td>
+      <td align="center">
+        <img src="./screenshots/store_buttons.png" alt="Кнопки в магазине" /><br />
+        Кнопки в магазине
+      </td>
+    </tr>
+  </tbody>
+</table>
+
 ## Запуск
 
-Запускать нужно файл `run.py` перед этим запустив `install_libs.py` чтобы установить зависимые библиотеки.
+Установите необходимые библиотеки в `requirements.txt`
 
 ```bash
-python install_libs.py
+pip install -r requirements.txt
+```
+
+Запустите `populate_components.py` чтобы сформировать товары и криптовалюту в базе данных. По желанию можно добавить свои.
+
+```bash
+python populate_components.py
+```
+
+В корне папки создайте файл `.env` и в строке введите токен бота:
+```env
+BOT_TOKEN=abcdefg
+```
+
+Запустите скрипт:
+
+```bash
 python run.py
 ```
 
-## Данные
+## Локализация
 
-Чтобы ввести токен бота, рекомендую в файле `secret.py` в классе `Tokens` заменить значение поля `BOT_TOKEN` на токен бота.
-
----
-
-В файле `populate_components.py` собран список компонентов и крипто-валюты.Вы можете менять его как вам вздумается.
-
----
-
-В файле `Data/Other/__init__.py` есть переменные написанные капсом, которые предусмотрены для изменения значения.
+В папке `i18n` Содержаться папки с названием `страна_ЯЗЫК`. В каждой папке должен лежать один файл: `text.json`, за основу ключей и вид значений берите в `i18n/ru_RU/text.json`. Ограничений в языках нет, но вам придётся самому сделать выбор языков в боте.

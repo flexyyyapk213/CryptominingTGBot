@@ -157,6 +157,8 @@ async def get_farm_info(user_id: int, conn: Connection, state: FSMContext=None) 
     inventory = await get_inventory(conn, user_id)
 
     balance = (await db.execute('SELECT usdt FROM user_data WHERE user_id = ?', user_id))[0]
+    storage = json.loads((await db.execute('SELECT storage FROM user_data WHERE user_id = ?', user_id))[0])
+    coins_collected_in_storage = await calculate_condition(conn, storage)
 
     quantity_gpu = 0
 
@@ -177,7 +179,7 @@ async def get_farm_info(user_id: int, conn: Connection, state: FSMContext=None) 
 🪙Крипты: {data['crypto_at_time']:.6f} за раз
 🚀Множитель: {factor:.1f}x
 🔄Ожидать: {round(expect_cd, 2)} сек.
-💾Хранилище: {humanize_digits(round(data['coins_collected_in_storage'], 2), 'suffix')} USDT
+💾Хранилище: {humanize_digits(round(coins_collected_in_storage, 2), 'suffix')} USDT
 
 💰Баланс: {humanize_digits(round(balance, 2), 'suffix')} USDT
 
@@ -203,17 +205,13 @@ async def get_farm_info(user_id: int, conn: Connection, state: FSMContext=None) 
         if len(list(inventory['GPU'].keys())) == i+1:
             break
     
-    storage = json.loads((await db.execute('SELECT storage FROM user_data WHERE user_id = ?', user_id))[0])
-    coins_collected_in_storage = await calculate_condition(conn, storage)
-    
     await state.update_data(
         cd_mining=cd_mining,
         crypto_at_time=crypto_at_time,
         factor=factor,
         cpu_luck=luck,
         capacity=capacity,
-        count_gpu=quantity_gpu,
-        coins_collected_in_storage=coins_collected_in_storage
+        count_gpu=quantity_gpu
     )
     
     text = f"""
